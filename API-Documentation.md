@@ -196,13 +196,14 @@ Content-Type: application/json
 Get paginated list of posts.
 
 ```http
-GET /api/posts?page=1&limit=10&userId=101
+GET /api/posts?page=1&limit=10&userId=101?reported=true
 ```
 
 **Query Parameters:**
 - `page` (optional): Page number (default: 1)
 - `limit` (optional): Items per page (default: 10)
 - `userId` (optional): if not userId, it is global feed, otherwise user's feed
+- `reported` (mendatory): post report
 
 ### Get Single Post
 
@@ -313,34 +314,6 @@ Authorization: Bearer {token}
     "count": 5
   }
 }
-```
-
-### Get Reaction Count
-
-Get total reaction count for a post.
-
-```http
-GET /api/reactions/post/:postId/count
-```
-
-**Response (200):**
-
-```json
-{
-  "success": true,
-  "data": {
-    "count": 10
-  }
-}
-```
-
-### Check User Reaction 🔒
-
-Check if current user has reacted to a post.
-
-```http
-GET /api/reactions/post/:postId/check
-Authorization: Bearer {token}
 ```
 
 ## Feed

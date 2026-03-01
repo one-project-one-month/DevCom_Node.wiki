@@ -196,12 +196,13 @@ Content-Type: application/json
 Get paginated list of posts.
 
 ```http
-GET /api/posts?page=1&limit=10
+GET /api/posts?page=1&limit=10&userId=101
 ```
 
 **Query Parameters:**
 - `page` (optional): Page number (default: 1)
 - `limit` (optional): Items per page (default: 10)
+- `userId` (optional): if not userId, it is global feed, otherwise user's feed
 
 ### Get Single Post
 

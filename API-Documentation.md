@@ -131,8 +131,7 @@ Authorization: Bearer {token}
 Content-Type: application/json
 
 {
-  "name": "John Updated",
-  "avatar": "https://cloudinary.com/new-avatar.jpg"
+  "name": "John Updated"
 }
 ```
 

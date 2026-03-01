@@ -205,6 +205,35 @@ GET /api/posts?page=1&limit=10&userId=101?reported=true
 - `userId` (optional): if not userId, it is global feed, otherwise user's feed
 - `reported` (mendatory): post report
 
+```json
+{
+  "success": true,
+  "data": {
+    "posts": [
+      {
+        "post": {
+          "id": "post_id",
+          "title": "Post Title",
+          "content": "Post content",
+          "author": {...},
+          "tags": [...],
+          "createdAt": "2024-01-01T00:00:00.000Z"
+        },
+        "reactionCount": 10,
+        "commentCount": 5,
+        "userReacted": true
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "limit": 10,
+      "total": 100,
+      "totalPages": 10
+    }
+  }
+}
+```
+
 ### Get Single Post
 
 Get a specific post by ID.
@@ -316,78 +345,9 @@ Authorization: Bearer {token}
 }
 ```
 
-## Feed
+## Others
 
-### Get Global Feed
-
-Get aggregated global feed with engagement metrics.
-
-```http
-GET /api/feed?page=1&limit=10
-Authorization: Bearer {token}  # Optional
-```
-
-**Query Parameters:**
-- `page` (optional): Page number (default: 1)
-- `limit` (optional): Items per page (default: 10)
-
-**Response (200):**
-
-```json
-{
-  "success": true,
-  "data": {
-    "posts": [
-      {
-        "post": {
-          "id": "post_id",
-          "title": "Post Title",
-          "content": "Post content",
-          "author": {...},
-          "tags": [...],
-          "createdAt": "2024-01-01T00:00:00.000Z"
-        },
-        "reactionCount": 10,
-        "commentCount": 5,
-        "userReacted": true
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 100,
-      "totalPages": 10
-    }
-  }
-}
-```
-
-## Tags
-
-### Get All Tags
-
-Get list of all tags.
-
-```http
-GET /api/tags
-```
-
-### Get Single Tag
-
-Get a specific tag by ID.
-
-```http
-GET /api/tags/:id
-```
-
-### Delete Tag 🔒👑
-
-Delete a tag (admin only).
-
-```http
-DELETE /api/tags/:id
-Authorization: Bearer {token}
-```
+- Change Password -> request - newPassword: 1920302, oldPassword: 293823
 
 ## Error Responses
 

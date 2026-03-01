@@ -115,7 +115,8 @@ Authorization: Bearer {token}
     "createdAt": "2024-01-01T00:00:00.000Z",
     "updatedAt": "2024-01-01T00:00:00.000Z",
     "totalThreads": 100,
-    "totalLikes: 299
+    "totalLikes: 299,
+    "lastUpdatedNameAt": "2024-10-01T00:00:00.000Z",
   }
 }
 ```
